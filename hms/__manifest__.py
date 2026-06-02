@@ -13,8 +13,9 @@
     "depends": ["base"],
     "data": [
         "security/ir.model.access.csv",
-        "views/views.xml",
-        "views/templates.xml",
+        "views/patient_views.xml",
+        "views/department_views.xml",
+        "views/doctor_views.xml",
     ],
     "demo": [
         "demo/demo.xml",
