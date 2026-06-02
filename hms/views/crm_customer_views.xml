@@ -1,0 +1,38 @@
+<odoo>
+    <data>
+        <record id="view_crm_customer_form_inherit" model="ir.ui.view">
+            <field name="name">res.partner.form.inherit</field>
+            <field name="model">res.partner</field>
+
+            <field name="inherit_id" ref="base.view_partner_form"/>
+
+            <field name="arch" type="xml">
+                
+                <xpath expr="//page[@name='sales_purchases']//group[@name='misc']" position="inside">
+                    <field name="related_patient_id"/>
+                </xpath>
+
+                <xpath expr="//field[@name='vat']" position="attributes">
+                    <attribute name="required">1</attribute>
+                </xpath>
+                
+            </field>
+        </record>
+
+
+        <record id="view_crm_customer_tree_inherit" model="ir.ui.view">
+            <field name="name">res.partner.tree.inherit</field>
+            <field name="model">res.partner</field>
+
+            <field name="inherit_id" ref="base.view_partner_tree"/>
+
+            <field name="arch" type="xml">
+                
+                <xpath expr="//field[@name='email']" position="after">
+                    <field name="website"/>
+                </xpath>
+                
+            </field>
+        </record>
+    </data>
+</odoo>
