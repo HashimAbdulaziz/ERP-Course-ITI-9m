@@ -10,12 +10,13 @@
     "website": "https://www.iti.gov.eg",
     "category": "Healthcare",
     "version": "0.1",
-    "depends": ["base"],
+    "depends": ["base", "crm"],
     "data": [
         "security/ir.model.access.csv",
         "views/patient_views.xml",
         "views/department_views.xml",
         "views/doctor_views.xml",
+        "views/crm_customer_views.xml",
     ],
     "demo": [
         "demo/demo.xml",
