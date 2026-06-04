@@ -12,11 +12,13 @@
     "version": "0.1",
     "depends": ["base", "crm"],
     "data": [
+        "security/security.xml",
         "security/ir.model.access.csv",
         "views/patient_views.xml",
         "views/department_views.xml",
         "views/doctor_views.xml",
         "views/crm_customer_views.xml",
+        "reports/patient_report.xml",
     ],
     "demo": [
         "demo/demo.xml",

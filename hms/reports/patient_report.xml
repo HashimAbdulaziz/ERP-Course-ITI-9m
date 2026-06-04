@@ -1,0 +1,64 @@
+<odoo>
+   <data>
+      <record id="action_report_patient_status" model="ir.actions.report">
+         <field name="name">Patient Status Report</field>
+         <field name="model">hms.patient</field>
+         <field name="report_type">qweb-pdf</field>
+         <field name="report_name">hms.template_patient_status</field>
+         <field name="report_file">hms.template_patient_status</field>
+         <field name="binding_model_id" ref="model_hms_patient"/>
+         <field name="binding_type">report</field>
+      </record>
+
+      <template id="template_patient_status">
+         <t t-call="web.html_container">
+               <t t-foreach="docs" t-as="patient">
+                  <t t-call="web.external_layout">
+                     <div class="page">
+                           
+                           <h2 style="color: #d9534f; margin-bottom: 30px;">Patient Status Report</h2>
+
+                           <div class="row">
+                              <div class="col-6">
+                                 <p><strong>Name:</strong> <span t-field="patient.first_name"/> <span t-field="patient.last_name"/></p>
+                                 <p><strong>Age:</strong> <span t-field="patient.age"/></p>
+                                 <p><strong>Department:</strong> <span t-field="patient.department_id.name"/></p>
+                                 <p><strong>Doctors:</strong> 
+                                       <span t-esc="', '.join(patient.doctor_ids.mapped('first_name'))"/>
+                                 </p>
+                              </div>
+
+                              <div class="col-6">
+                                 <p><strong>Birth date:</strong> <span t-field="patient.birth_date"/></p>
+                                 <p><strong>PCR:</strong> <span t-field="patient.pcr"/></p>
+                                 <p><strong>Blood Type:</strong> <span t-field="patient.blood_type"/></p>
+                                 <p><strong>Email:</strong> <span t-field="patient.email"/></p>
+                              </div>
+                           </div>
+
+                           <h4 style="color: #d9534f; text-align: center; margin-top: 40px;">Log History</h4>
+                           
+                           <table class="table table-bordered">
+                              <thead>
+                                 <tr style="background-color: #007bff; color: white;">
+                                       <th>User</th>
+                                       <th>Date</th>
+                                       <th>Info</th>
+                                 </tr>
+                              </thead>
+                              <tbody>
+                                 <tr>
+                                       <td><span t-field="patient.create_uid.name"/></td>
+                                       <td><span t-field="patient.create_date" t-options='{"widget": "date"}'/></td>
+                                       <td>Patient File Created</td>
+                                 </tr>
+                              </tbody>
+                           </table>
+
+                     </div>
+                  </t>
+               </t>
+         </t>
+      </template>
+   </data>
+</odoo>
